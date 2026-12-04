@@ -9,47 +9,64 @@ export default function Projects() {
 
   // Projects data
   const projects = [
-    {
-      title: "Carbon Footprint Calculator",
-      description: "An interactive tool that helps users track and reduce their carbon emissions through personalized recommendations.",
-      detailedDescription: "Built with React and Node.js, this application features real-time carbon footprint tracking, interactive data visualization, and AI-powered recommendations for reducing environmental impact.",
-      image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1174&q=80",
-      technologies: ["React", "Node.js", "Chart.js"],
-      demoLink: "#",
-      githubLink: "#",
-      gradient: "primary",
-    },
-    {
-      title: "SEO Tag Inspector",
-      description: "A web application that analyzes websites for SEO optimization and provides recommendations for improvement.",
-      detailedDescription: "Leveraging modern web technologies, this tool performs comprehensive SEO analysis, generates detailed reports, and offers actionable insights for improving website visibility.",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
-      technologies: ["JavaScript", "Express", "Puppeteer"],
-      demoLink: "#",
-      githubLink: "#",
-      gradient: "secondary",
-    },
-    {
-      title: "Interactive To-Do List",
-      description: "A modern, drag-and-drop task management application with categorization and priority management.",
-      detailedDescription: "This feature-rich task management app includes real-time updates, drag-and-drop functionality, task categorization, and priority-based organization using React and TypeScript.",
-      image: "https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
-      technologies: ["React", "TypeScript", "Firebase"],
-      demoLink: "#",
-      githubLink: "#",
-      gradient: "primary",
-    },
-    {
-      title: "Modern Chair Product Page",
-      description: "An e-commerce product page with 3D visualization, color customization, and interactive features.",
-      detailedDescription: "Featuring advanced 3D rendering capabilities, this e-commerce product page allows users to customize chair colors, view from multiple angles, and experience immersive product visualization.",
-      image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
-      technologies: ["Three.js", "GSAP", "Vue.js"],
-      demoLink: "#",
-      githubLink: "#",
-      gradient: "secondary",
-    },
-  ];
+  {
+    "title": "Paisa",
+    "description": "Expense tracking with reviewable drafts, budgets and separate currency totals.",
+    "detailedDescription": "Personal web product with an Android web-app wrapper. Assisted entries remain editable before saving.",
+    "image": "paisa.webp",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "demoLink": "https://expense-tracker-dun-iota-50.vercel.app",
+    "githubLink": null,
+    "gradient": "primary"
+  },
+  {
+    "title": "Digital Drift",
+    "description": "A publishing app with Google and email sign-in, persistent sessions and author-owned posts.",
+    "detailedDescription": "An Express application with PostgreSQL-backed identity and ownership checks.",
+    "image": "drift.webp",
+    "technologies": [
+      "Node.js",
+      "Express",
+      "EJS",
+      "PostgreSQL"
+    ],
+    "demoLink": "https://digitaldrift-mu.vercel.app/auth/login",
+    "githubLink": "https://github.com/Antagonist01/DigitalDrift_V1.000.0",
+    "gradient": "secondary"
+  },
+  {
+    "title": "CO₂e Entry Interface",
+    "description": "A web-interface prototype for Scope 1, 2 and 3 emissions inputs.",
+    "detailedDescription": "An earlier HTML and CSS exploration of data-entry forms, not an account-backed emissions reporting service.",
+    "image": "co2-interface.webp",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "demoLink": "https://antagonist01.github.io/Prototype-CO2e-Tracker/scope1.html",
+    "githubLink": "https://github.com/Antagonist01/Prototype-CO2e-Tracker",
+    "gradient": "primary"
+  },
+  {
+    "title": "Drum Kit",
+    "description": "A small JavaScript experiment with playable drum sounds.",
+    "detailedDescription": "A browser interaction exercise using illustrated keys and audio playback.",
+    "image": "drum-kit.webp",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "demoLink": "https://antagonist01.github.io/DrumKit/",
+    "githubLink": "https://github.com/Antagonist01/DrumKit",
+    "gradient": "secondary"
+  }
+];
 
   // Animate when section comes into view
   useEffect(() => {
@@ -128,7 +145,7 @@ export default function Projects() {
             >
               <div className="relative overflow-hidden h-48">
                 <motion.img 
-                  src={project.image} 
+                  src={import.meta.env.BASE_URL + "previews/" + project.image}
                   alt={project.title} 
                   className="w-full h-full object-cover"
                   whileHover={{ scale: 1.1 }}
@@ -156,12 +173,12 @@ export default function Projects() {
                   ))}
                 </div>
                 <div className="flex justify-between">
-                  <a href={project.demoLink} className="text-sm font-medium text-accent hover:underline">
+                  <a target="_blank" rel="noopener noreferrer" href={project.demoLink} className="text-sm font-medium text-accent hover:underline">
                     <FaExternalLinkAlt className="inline mr-1" /> Live Demo
                   </a>
-                  <a href={project.githubLink} className="text-sm font-medium text-accent hover:underline">
+                  {project.githubLink && <a target="_blank" rel="noopener noreferrer" href={project.githubLink} className="text-sm font-medium text-accent hover:underline">
                     <FaGithub className="inline mr-1" /> GitHub
-                  </a>
+                  </a>}
                 </div>
               </div>
             </motion.div>
@@ -174,7 +191,7 @@ export default function Projects() {
           variants={itemVariants}
         >
           <motion.a
-            href="#"
+            href="https://antagonist01.github.io/shivam-dwivedi-portfolio/#work"
             className="px-6 py-3 rounded-lg border-2 border-accent font-medium hover:bg-accent hover:text-white transition-all duration-300 inline-block"
             whileHover={{ scale: 1.05 }}
           >

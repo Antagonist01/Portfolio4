@@ -120,3 +120,8 @@
     @apply bg-gradient-to-r from-secondary-start to-secondary-end;
   }
 }
+
+.archive-note{position:relative;z-index:40;top:72px;margin:0 auto;padding:12px 20px;background:#e7f3fa;color:#12334c;text-align:center;font:14px/1.6 system-ui}.archive-note a{text-decoration:underline;margin-left:14px;white-space:nowrap}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+section[id]{scroll-margin-top:86px}
+:root{--primary-start:193 100% 30%;--primary-end:204 90% 34%;--secondary-start:193 100% 30%;--secondary-end:204 90% 34%;--accent:193 100% 30%;--primary:193 100% 30%}.dark{--primary-start:193 100% 30%;--primary-end:204 90% 34%;--secondary-start:191 95% 60%;--secondary-end:204 95% 70%;--accent:191 95% 60%;--primary:193 100% 30%}

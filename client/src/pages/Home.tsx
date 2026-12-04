@@ -28,9 +28,9 @@ export default function Home() {
   };
 
   // Scroll to a section function
-  const scrollToSection = (section: keyof typeof sectionRefs) => {
-    const ref = sectionRefs[section];
-    if (ref.current) {
+  const scrollToSection = (section: string) => {
+    const ref = sectionRefs[section as keyof typeof sectionRefs];
+    if (ref?.current) {
       window.scrollTo({
         top: ref.current.offsetTop - 80, // Adjust for navbar height
         behavior: "smooth",
@@ -63,6 +63,7 @@ export default function Home() {
 
   return (
     <div className="relative bg-light-bg dark:bg-dark-bg text-light-text dark:text-dark-text transition-colors duration-300">
+      <aside className="archive-note">Portfolio 04 · Earlier design <a href="https://antagonist01.github.io/shivam-dwivedi-portfolio/">View my current portfolio ↗</a></aside>
       <Navbar 
         activeSection={activeSection} 
         scrollToSection={scrollToSection} 

@@ -9,34 +9,34 @@ export default function Experience() {
 
   // Experience data
   const experiences = [
-    {
-      period: "2022 - Present",
-      position: "Senior Data Analyst",
-      company: "TechSolutions Inc.",
-      description: "Lead data analyst responsible for analyzing large datasets, creating visualization dashboards, and providing actionable insights to drive business decisions.",
-      detailedDescription: "• Led a team of 4 analysts in developing and maintaining data pipelines\n• Reduced data processing time by 40% through optimization\n• Implemented automated reporting systems saving 20 hours weekly\n• Collaborated with stakeholders to define KPIs and metrics",
-      technologies: ["Python", "SQL", "Tableau", "Machine Learning"],
-      current: true,
-    },
-    {
-      period: "2020 - 2022",
-      position: "Frontend Developer",
-      company: "WebCraft Studios",
-      description: "Developed responsive web applications and user interfaces for clients across various industries, focusing on performance optimization and user experience.",
-      detailedDescription: "• Built and maintained 15+ client websites using modern frameworks\n• Improved site load times by 60% through optimization techniques\n• Mentored junior developers and conducted code reviews\n• Implemented CI/CD pipelines for automated deployments",
-      technologies: ["React", "JavaScript", "HTML/CSS", "UI/UX"],
-      current: false,
-    },
-    {
-      period: "2019 - 2020",
-      position: "Junior Software Developer",
-      company: "InnovateX Labs",
-      description: "Collaborated in an agile team to build and maintain web applications, implementing features and fixing bugs across the full stack.",
-      detailedDescription: "• Developed and maintained RESTful APIs using Node.js\n• Fixed 100+ bugs and implemented 50+ new features\n• Participated in daily stand-ups and sprint planning\n• Contributed to documentation and testing procedures",
-      technologies: ["JavaScript", "Node.js", "MongoDB", "Express"],
-      current: false,
-    },
-  ];
+  {
+    "period": "Jul 2026 – Present",
+    "position": "Automation & Integration Engineer",
+    "company": "Gamerun.ai",
+    "description": "UAT, cross-platform validation, operational automation and internal reporting.",
+    "detailedDescription": "• Validate workflows and identify defects before release\n• Apply automation and AI-assisted workflows to manual operations\n• Turn operational metrics into useful reports",
+    "technologies": [
+      "UAT",
+      "Automation",
+      "Data validation"
+    ],
+    "current": true
+  },
+  {
+    "period": "Jul 2024 – Jul 2026",
+    "position": "Associate Programmer",
+    "company": "RMX JOSS",
+    "description": "Python applications, enterprise operations and sustainability reporting.",
+    "detailedDescription": "• Modernised a legacy GateMR application in Python\n• Built carbon-emissions workflows using Python, Tkinter and MS SQL\n• Connected Google Sheets to Power BI for weekly reporting\n• Supported SAP Business One queries",
+    "technologies": [
+      "Python",
+      "SQL",
+      "Power BI",
+      "SAP Business One"
+    ],
+    "current": false
+  }
+];
 
   // Animate when section comes into view
   useEffect(() => {

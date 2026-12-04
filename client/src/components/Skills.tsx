@@ -16,72 +16,12 @@ export default function Skills() {
 
   // Skill categories
   const skillCategories = [
-    {
-      title: "Programming & Database",
-      icon: <FaCode />,
-      gradient: "primary",
-      skills: [
-        { name: "Python", percentage: 90 },
-        { name: "SQL", percentage: 85 },
-        { name: "JavaScript", percentage: 80 },
-        { name: "TypeScript", percentage: 75 },
-      ],
-    },
-    {
-      title: "Frontend Development",
-      icon: <FaLaptopCode />,
-      gradient: "secondary",
-      skills: [
-        { name: "React", percentage: 85 },
-        { name: "HTML & CSS", percentage: 90 },
-        { name: "Tailwind CSS", percentage: 85 },
-        { name: "UI/UX Design", percentage: 75 },
-      ],
-    },
-    {
-      title: "Data Analysis",
-      icon: <FaChartBar />,
-      gradient: "accent",
-      skills: [
-        { name: "Pandas", percentage: 90 },
-        { name: "Data Visualization", percentage: 85 },
-        { name: "Statistical Analysis", percentage: 80 },
-        { name: "Machine Learning", percentage: 75 },
-      ],
-    },
-    {
-      title: "AI Tools",
-      icon: <FaRobot />,
-      gradient: "secondary",
-      skills: [
-        { name: "TensorFlow", percentage: 80 },
-        { name: "NLP", percentage: 75 },
-        { name: "Computer Vision", percentage: 70 },
-        { name: "Generative AI", percentage: 65 },
-      ],
-    },
-    {
-      title: "Sustainability",
-      icon: <FaLeaf />,
-      gradient: "primary",
-      skills: [
-        { name: "Carbon Footprint", percentage: 85 },
-        { name: "Sustainable Design", percentage: 80 },
-        { name: "Energy Efficiency", percentage: 75 },
-        { name: "Circular Economy", percentage: 70 },
-      ],
-    },
-    {
-      title: "Certifications",
-      icon: <FaCertificate />,
-      gradient: "accent",
-      certifications: [
-        "Frontend Web Development (Meta)",
-        "Machine Learning Specialist (Stanford)",
-        "UI/UX Design Fundamentals (Google)",
-        "Sustainability in Practice (MIT)",
-      ],
-    },
+{title:"Programming & Database",icon:<FaCode />,gradient:"primary",skills:[{"name": "Python"}, {"name": "SQL / T-SQL"}, {"name": "JavaScript"}, {"name": "TypeScript"}]},
+{title:"Web development",icon:<FaLaptopCode />,gradient:"secondary",skills:[{"name": "React / Next.js"}, {"name": "HTML & CSS"}, {"name": "Node.js / Express"}, {"name": "REST APIs"}]},
+{title:"Data & reporting",icon:<FaChartBar />,gradient:"accent",skills:[{"name": "Pandas"}, {"name": "Power BI / DAX"}, {"name": "ETL workflows"}, {"name": "Data validation"}]},
+{title:"Engineering workflow",icon:<FaRobot />,gradient:"secondary",skills:[{"name": "UAT"}, {"name": "Git"}, {"name": "Postman"}, {"name": "AI-assisted workflows"}]},
+{title:"Sustainability",icon:<FaLeaf />,gradient:"primary",skills:[{"name": "Scope 1, 2 and 3"}, {"name": "GHG accounting"}, {"name": "ESG reporting"}, {"name": "Supporting-document workflows"}]},
+{title:"Courses & learning",icon:<FaCertificate />,gradient:"accent",certifications:["Microsoft Excel — Udemy","Microsoft Power BI Masterclass — Udemy","PostgreSQL Bootcamp — Udemy","Web Development Virtual Internship — Bharat Intern"]}
   ];
 
   // Animate when section comes into view
@@ -197,13 +137,7 @@ export default function Skills() {
                     />
                   </motion.div>
                 
-                  <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">
-                    {category.title === "Programming & Database" && "Proficient in multiple programming languages and database technologies, with a focus on building robust and scalable applications."}
-                    {category.title === "Frontend Development" && "Experienced in creating modern, responsive web interfaces using the latest frontend technologies and best practices."}
-                    {category.title === "Data Analysis" && "Skilled in analyzing complex datasets and creating meaningful insights using various data analysis tools and techniques."}
-                    {category.title === "AI Tools" && "Experienced with various AI and machine learning tools, focusing on practical applications and solutions."}
-                    {category.title === "Sustainability" && "Dedicated to implementing sustainable practices in software development and digital solutions."}
-                  </p>
+
                 </div>
                 {category.skills ? (
                   // For skill categories with progress bars
@@ -223,38 +157,6 @@ export default function Skills() {
                         <span className="px-2 py-1 text-xs font-medium text-gray-900 dark:text-gray-100">
                           {skill.name}
                         </span>
-                        <motion.span
-                          initial={{ opacity: 0 }}
-                          whileInView={{ opacity: 1 }}
-                          transition={{ duration: 0.6, delay: 1.2 + (skillIndex * 0.1) }}
-                          className="text-gray-900 dark:text-gray-100 font-medium"
-                        >
-                          {skill.percentage}%
-                        </motion.span>
-                      </div>
-                      <div className="relative w-full h-2 bg-opacity-20 bg-gray-300 dark:bg-gray-700 rounded-full overflow-hidden">
-                        <motion.div
-                          className={`absolute left-0 top-0 h-full rounded-full bg-accent`}
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.percentage}%` }}
-                          viewport={{ once: true }}
-                          transition={{ 
-                            duration: 1.2, 
-                            delay: 0.3 + (skillIndex * 0.1),
-                            ease: "easeOut"
-                          }}
-                        >
-                          <motion.div
-                            className="absolute inset-0 bg-white/20"
-                            initial={{ x: "-100%" }}
-                            animate={{ x: "100%" }}
-                            transition={{
-                              duration: 1,
-                              repeat: Infinity,
-                              ease: "linear"
-                            }}
-                          />
-                        </motion.div>
                       </div>
                     </motion.div>
                   ))

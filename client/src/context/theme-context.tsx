@@ -19,11 +19,11 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({
   children,
   defaultTheme = "system",
-  storageKey = "theme",
+  storageKey = "portfolio4.theme",
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
+    () => { try { const saved = localStorage.getItem(storageKey); return saved === "dark" || saved === "light" || saved === "system" ? saved : defaultTheme; } catch { return defaultTheme; } }
   );
   
   const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
@@ -53,7 +53,7 @@ export function ThemeProvider({
     setIsDarkMode(darkMode);
     
     // Store to local storage
-    localStorage.setItem(storageKey, theme);
+    try { localStorage.setItem(storageKey, theme); } catch { /* Theme still works for this visit. */ }
   }, [theme, storageKey]);
 
   const value = {

@@ -18,13 +18,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { gradientText, glassEffect, gradientBg, copyToClipboard } from "@/lib/utils";
+import { createMailtoLink } from "@/lib/contact";
 
 // Contact form schema
 const contactFormSchema = z.object({
-  name: z.string().min(1, "Please fill out this field."),
-  email: z.string().min(1, "Please fill out this field.").email("Please enter a valid email address"),
+  name: z.string().trim().max(100).min(1, "Please fill out this field."),
+  email: z.string().trim().max(254).min(1, "Please fill out this field.").email("Please enter a valid email address"),
   subject: z.string().optional(),
-  message: z.string().min(1, "Please fill out this field.").min(10, "Message must be at least 10 characters"),
+  message: z.string().trim().max(4000).min(1, "Please fill out this field.").min(10, "Message must be at least 10 characters"),
 });
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
@@ -70,15 +71,6 @@ export default function Contact() {
   // Direct email handler with mailto
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Construct a mailto URL with form data
-  const createMailtoLink = (data: ContactFormValues): string => {
-    const subject = encodeURIComponent(data.subject || `Portfolio Contact: ${data.name}`);
-    const body = encodeURIComponent(
-      `Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`
-    );
-    return `mailto:shivam.dwivedi@example.com?subject=${subject}&body=${body}`;
-  };
-
   // Handle form submission
   const onSubmit = (data: ContactFormValues) => {
     setIsSubmitting(true);
@@ -89,12 +81,11 @@ export default function Contact() {
     
     // Display success message and reset form
     toast({
-      title: "Email client opened!",
-      description: "Your message has been prepared. Please send the email from your email client.",
+      title: "Email draft prepared",
+      description: "Review and send the draft in your email app. If it does not open, use the email address below.",
     });
     
     setTimeout(() => {
-      form.reset();
       setIsSubmitting(false);
     }, 1000);
   };
@@ -121,35 +112,35 @@ export default function Contact() {
   const contactInfo = [
     {
       type: "Email",
-      value: "shivam.dwivedi@example.com",
+      value: "dwivedishivam828734@gmail.com",
       icon: <FaEnvelope />,
       gradient: "primary",
       action: {
         label: "Copy",
         icon: <FaCopy />,
-        onClick: () => handleCopy("shivam.dwivedi@example.com"),
+        onClick: () => handleCopy("dwivedishivam828734@gmail.com"),
       },
     },
     {
       type: "LinkedIn",
-      value: "linkedin.com/in/shivam-dwivedi",
+      value: "linkedin.com/in/shivamdwivedi0",
       icon: <FaLinkedin />,
       gradient: "secondary",
       action: {
         label: "Visit",
         icon: <FaExternalLinkAlt />,
-        href: "https://linkedin.com/in/shivam-dwivedi",
+        href: "https://www.linkedin.com/in/shivamdwivedi0",
       },
     },
     {
       type: "GitHub",
-      value: "github.com/shivam-dwivedi",
+      value: "github.com/Antagonist01",
       icon: <FaGithub />,
       gradient: "accent",
       action: {
         label: "Visit",
         icon: <FaExternalLinkAlt />,
-        href: "https://github.com/shivam-dwivedi",
+        href: "https://github.com/Antagonist01",
       },
     },
   ];
@@ -221,8 +212,10 @@ export default function Contact() {
                 variants={itemVariants} 
                 className="text-base md:text-lg opacity-80 mb-6 max-w-md"
               >
-                I bring rapid solutions to make the life of my clients easier. Have any questions? Reach out to me from this contact form and I will get back to you shortly.
+                Have a product or workflow to discuss? Prepare an email draft here and review it in your email app before sending.
               </motion.p>
+              <a className="underline break-all" href="mailto:dwivedishivam828734@gmail.com">dwivedishivam828734@gmail.com</a>
+              <p className="mt-4 flex gap-6"><a href="https://github.com/Antagonist01" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/shivamdwivedi0" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
             </div>
             
 
@@ -239,7 +232,7 @@ export default function Contact() {
                     <FormItem>
                       <FormControl>
                         <Input 
-                          placeholder="Name *" 
+                          aria-label="Your name" placeholder="Name *"
                           {...field} 
                           className="h-14 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md focus:border-primary-start focus:ring-1 focus:ring-primary-start"
                         />
@@ -256,7 +249,7 @@ export default function Contact() {
                     <FormItem>
                       <FormControl>
                         <Input 
-                          placeholder="Email *" 
+                          aria-label="Your email" placeholder="Email *"
                           type="email" 
                           {...field} 
                           className="h-14 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md focus:border-primary-start focus:ring-1 focus:ring-primary-start"
@@ -274,7 +267,7 @@ export default function Contact() {
                     <FormItem>
                       <FormControl>
                         <Textarea 
-                          placeholder="Message *" 
+                          aria-label="Your message" placeholder="Message *"
                           rows={5} 
                           {...field}
                           className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md resize-none focus:border-primary-start focus:ring-1 focus:ring-primary-start"
@@ -291,7 +284,7 @@ export default function Contact() {
                   whileHover={{ scale: 1.05 }}
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? "Opening Email..." : "Send message"}
+                  {isSubmitting ? "Opening Email..." : "Open email draft"}
                   {!isSubmitting && (
                     <svg className="inline-block ml-2 w-4 h-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>

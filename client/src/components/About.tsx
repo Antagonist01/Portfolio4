@@ -11,22 +11,22 @@ export default function About() {
   const stats = [
     {
       id: "projects-count",
-      value: "25+",
-      label: "Projects Completed",
+      value: "2024",
+      label: "Professional work since",
       icon: <FaCode />,
       gradientType: "primary",
     },
     {
       id: "experience-count",
-      value: "3+",
-      label: "Years Experience",
+      value: "MCA",
+      label: "Currently pursuing",
       icon: <FaClock />,
       gradientType: "secondary",
     },
     {
       id: "tech-count",
-      value: "15+",
-      label: "Technologies",
+      value: "NCR",
+      label: "Based in Delhi NCR",
       icon: <FaLaptopCode />,
       gradientType: "primary",
     },
@@ -105,8 +105,8 @@ export default function About() {
             >
               <div className="absolute inset-0 bg-gradient-to-r from-primary-start to-primary-end rounded-2xl opacity-20 blur-lg group-hover:opacity-30 transition-opacity" />
               <img 
-                src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
-                alt="Shivam Dwivedi" 
+                src={import.meta.env.BASE_URL + "profile-mark.svg"}
+                alt="SD initials for Shivam Dwivedi"
                 className="rounded-2xl w-full h-full object-cover border-2 border-white dark:border-gray-800 shadow-xl"
               />
             </motion.div>
@@ -125,7 +125,7 @@ export default function About() {
               I'm a passionate programmer and data analyst with expertise in creating sustainable digital solutions. I combine analytical thinking with creative problem-solving to build applications that matter.
             </motion.p>
             <motion.p variants={itemVariants} className="mb-8 opacity-90">
-              With a background in both development and data science, I bring a unique perspective to projects that require technical expertise and data-driven insights.
+              My experience includes Python desktop workflows, enterprise business systems, Power BI reporting and personal web products. I am pursuing an MCA at Chandigarh University.
             </motion.p>
             
             {/* Stats Cards */}

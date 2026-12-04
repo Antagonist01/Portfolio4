@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useTheme } from "@/context/theme-context";
+import { useReducedMotion } from "framer-motion";
 
 interface Particle {
   x: number;
@@ -19,7 +20,7 @@ interface ParticleBackgroundProps {
   repulseDistance?: number;
 }
 
-export default function ParticleBackground({
+function ParticleCanvas({
   particleCount = 120,
   connectDistance = 150,
   repulseDistance = 150,
@@ -27,7 +28,7 @@ export default function ParticleBackground({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
   const mouseRef = useRef<{ x: number | null; y: number | null; speedX?: number; speedY?: number }>({ x: null, y: null });
-  const touchRef = useRef<{ x: number | null; y: null; speedX?: number; speedY?: number }>({ x: null, y: null });
+  const touchRef = useRef<{ x: number | null; y: number | null; speedX?: number; speedY?: number }>({ x: null, y: null });
   const prevMousePosRef = useRef<{ x: number | null; y: number | null }>({ x: null, y: null });
   const animationFrameRef = useRef<number | null>(null);
   const lastScrollY = useRef(0);
@@ -393,4 +394,9 @@ export default function ParticleBackground({
       }}
     />
   );
+}
+
+export default function ParticleBackground(props: ParticleBackgroundProps) {
+  const reducedMotion = useReducedMotion();
+  return reducedMotion ? null : <ParticleCanvas {...props} />;
 }

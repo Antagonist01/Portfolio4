@@ -49,6 +49,7 @@ export class MemStorage implements IStorage {
     const id = this.messageCurrentId++;
     const contactMessage: ContactMessage = { 
       ...message, 
+      subject: message.subject ?? null,
       id 
     };
     this.contactMessages.set(id, contactMessage);

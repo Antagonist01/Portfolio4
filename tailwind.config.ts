@@ -11,6 +11,14 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        "primary-start": "hsl(var(--primary-start))",
+        "primary-end": "hsl(var(--primary-end))",
+        "secondary-start": "hsl(var(--secondary-start))",
+        "secondary-end": "hsl(var(--secondary-end))",
+        "light-bg": "hsl(var(--light-bg))",
+        "light-text": "hsl(var(--light-text))",
+        "dark-bg": "hsl(var(--dark-bg))",
+        "dark-text": "hsl(var(--dark-text))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

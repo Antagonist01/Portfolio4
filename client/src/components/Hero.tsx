@@ -46,7 +46,7 @@ export default function Hero({ scrollToSection }: HeroProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <span className={gradientText("secondary")}>Programmer & Data Analyst</span>
+              <span className={gradientText("secondary")}>Automation & Integration Engineer</span>
             </motion.h2>
             
             {/* Description */}
@@ -56,7 +56,7 @@ export default function Hero({ scrollToSection }: HeroProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              Passionate about creating sustainable digital solutions that combine cutting-edge technology with elegant design. Specializing in data analysis and programming.
+              I build practical software, connect operational data, and automate repetitive work. Based in Delhi NCR, working across Python, JavaScript and SQL.
             </motion.p>
             
             {/* CTA Buttons */}
@@ -66,10 +66,10 @@ export default function Hero({ scrollToSection }: HeroProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              <Button 
+              <Button asChild
                 className="px-6 py-6 rounded-lg bg-gradient-to-r from-primary-start to-primary-end text-white font-medium hover:shadow-lg transform transition hover:-translate-y-1"
               >
-                <FaDownload className="mr-2" /> Download Resume
+                <a href="https://antagonist01.github.io/shivam-dwivedi-portfolio/resume.pdf" download><FaDownload className="mr-2" /> Download Resume</a>
               </Button>
               
               <Button 
@@ -89,7 +89,7 @@ export default function Hero({ scrollToSection }: HeroProps) {
               transition={{ duration: 0.5, delay: 0.5 }}
             >
               <a 
-                href="https://github.com" 
+                href="https://github.com/Antagonist01"
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-xl hover:text-accent transition duration-300 transform hover:-translate-y-1"
@@ -98,7 +98,7 @@ export default function Hero({ scrollToSection }: HeroProps) {
                 <FaGithub />
               </a>
               <a 
-                href="https://linkedin.com" 
+                href="https://www.linkedin.com/in/shivamdwivedi0"
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="text-xl hover:text-accent transition duration-300 transform hover:-translate-y-1"
@@ -107,16 +107,7 @@ export default function Hero({ scrollToSection }: HeroProps) {
                 <FaLinkedin />
               </a>
               <a 
-                href="https://twitter.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-xl hover:text-accent transition duration-300 transform hover:-translate-y-1"
-                aria-label="Twitter"
-              >
-                <FaTwitter />
-              </a>
-              <a 
-                href="mailto:shivam.dwivedi@example.com" 
+                href="mailto:dwivedishivam828734@gmail.com"
                 className="text-xl hover:text-accent transition duration-300 transform hover:-translate-y-1"
                 aria-label="Email"
               >

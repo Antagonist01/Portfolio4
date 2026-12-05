@@ -25,9 +25,9 @@ export default function Projects() {
   },
   {
     "title": "Digital Drift",
-    "description": "A publishing app with Google and email sign-in, persistent sessions and author-owned posts.",
+    "description": "A publishing app with Google and email sign-in, persistent sessions and author-owned posts. The preview shows the redesigned sign-in page.",
     "detailedDescription": "An Express application with PostgreSQL-backed identity and ownership checks.",
-    "image": "drift.webp",
+    "image": "drift-sign-in.webp",
     "technologies": [
       "Node.js",
       "Express",

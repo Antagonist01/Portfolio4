@@ -21,3 +21,6 @@ npm run build:site
 Prepared the design for public hosting, corrected its repository base path, replaced placeholder employers, certifications, proficiency scores and stock portrait with supplied profile facts and an initials graphic, and connected real project screenshots, social links and the current résumé. Added a link to the current portfolio, contact-draft recovery, storage-safe themes and reduced-motion support. The original visual direction is retained. By **Codex (GPT-6; reasoning: not exposed)**.
 
 Verified the static build, TypeScript, contact-draft encoding, and browser layouts at 320, 393 and 1440 pixels, including navigation, theme switching, previews and empty-form validation. No email was sent during verification.
+
+
+Updated the Digital Drift project card with the redesigned sign-in screenshot. By Codex (GPT-6.2 Sol; reasoning: not exposed).

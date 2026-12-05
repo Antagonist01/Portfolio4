@@ -24,3 +24,5 @@ Verified the static build, TypeScript, contact-draft encoding, and browser layou
 
 
 Updated the Digital Drift project card with the redesigned sign-in screenshot. By Codex (GPT-6.2 Sol; reasoning: not exposed).
+
+Removed the retired CO₂e Entry Interface project card and preview. By Codex (GPT-6.2 Sol; reasoning: not exposed).
